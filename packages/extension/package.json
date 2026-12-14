@@ -1,0 +1,26 @@
+{
+  "name": "@agc-pilot/extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AGC Pilot Chrome MV3 Extension — HarmonyOS AppGallery Connect Publisher & Console Assistant",
+  "scripts": {
+    "dev": "node scripts/build.mjs --watch",
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "pack:zip": "tsc --noEmit && node scripts/build.mjs --zip",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@agc-pilot/core": "workspace:*",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/qrcode": "^1.5.5",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

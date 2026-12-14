@@ -1,0 +1,16 @@
+{
+  "name": "agc-pilot-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AGC Pilot — HarmonyOS AppGallery Connect Publisher & Console Assistant (Chrome MV3 Extension + CLI + MCP Bridge)",
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "pack:extension": "pnpm --filter @agc-pilot/extension pack:zip",
+    "clean": "pnpm -r clean"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

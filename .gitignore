@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+*.p12
+*.cer
+*.p7b
+*.env
+.env*
+coverage/
+store-assets/*.zip

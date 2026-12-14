@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AGC Pilot — HarmonyOS AppGallery Connect Publisher</title>
+    <style>
+      :root {
+        --bg: #0b1120;
+        --card: #111a2e;
+        --border: #1e2d4d;
+        --text: #e6eefc;
+        --muted: #93a7c7;
+        --accent: #2f80ff;
+        --accent2: #22d39a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: radial-gradient(circle at 20% 0%, #142850 0%, var(--bg) 55%);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 72px; }
+      .hero {
+        display: flex; align-items: center; gap: 20px; margin-bottom: 32px;
+        padding: 28px; background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      }
+      .badge {
+        display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+        background: rgba(47, 128, 255, 0.16); color: #7bb4ff; border: 1px solid rgba(47, 128, 255, 0.35);
+      }
+      h1 { margin: 8px 0 6px; font-size: 28px; }
+      p { color: var(--muted); margin: 0 0 12px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0; }
+      .card {
+        background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      }
+      .card h3 { margin: 0 0 8px; font-size: 16px; color: #fff; }
+      .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+      a.btn {
+        display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px;
+      }
+      a.primary { background: var(--accent); color: #fff; }
+      a.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+      footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+      footer a { color: #7bb4ff; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <span class="badge">Chrome MV3 Extension · Open Source (MIT)</span>
+          <h1>AGC Pilot — HarmonyOS AppGallery Connect Publisher</h1>
+          <p>
+            Inspect HarmonyOS <code>.app</code> / <code>.hap</code> packages offline, prevent Huawei AGC Error 996,
+            publish invitation test builds in one click, monitor review progress with desktop notifications,
+            and share offline QR codes — all locally from your browser.
+          </p>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/lifecoder1988/agc-pilot">View on GitHub</a>
+            <a class="btn secondary" href="./privacy.html">Privacy Policy / 隐私政策</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Offline Preflight &amp; Error 996 Guard</h3>
+          <p>Reads <code>pack.info</code> and <code>module.json</code> locally in the browser, computes SHA-256, and catches mismatched inner <code>.hap</code> filenames before upload.</p>
+        </div>
+        <div class="card">
+          <h3>8-Step Invitation Test Publish</h3>
+          <p>Automates OAuth2, OBS upload, package binding, async parse polling, 30-character test note validation, and AGC submission.</p>
+        </div>
+        <div class="card">
+          <h3>Review Monitor &amp; QR Share</h3>
+          <p>Background <code>chrome.alarms</code> polling alerts you when approved and renders an offline SVG QR code for instant phone installation.</p>
+        </div>
+        <div class="card">
+          <h3>Zero Telemetry &amp; Local-First</h3>
+          <p>All API credentials stay in <code>chrome.storage.local</code> and communicate directly with official Huawei AGC endpoints.</p>
+        </div>
+      </div>
+
+      <footer>
+        AGC Pilot is an independent open-source developer tool and is not affiliated with Huawei Technologies Co., Ltd.
+        · <a href="./privacy.html">Privacy Policy</a> · <a href="https://github.com/lifecoder1988/agc-pilot">Source Code</a>
+      </footer>
+    </div>
+  </body>
+</html>

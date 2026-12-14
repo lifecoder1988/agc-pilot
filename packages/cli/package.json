@@ -1,0 +1,22 @@
+{
+  "name": "@agc-pilot/cli",
+  "version": "1.0.0",
+  "description": "Command-line publisher and package inspector for Huawei HarmonyOS AppGallery Connect (AGC)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "agcpilot": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@agc-pilot/core": "workspace:*",
+    "@agc-pilot/mcp-server": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

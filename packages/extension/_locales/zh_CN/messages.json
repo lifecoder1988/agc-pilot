@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AGC Pilot — 鸿蒙发版助手"
+  },
+  "extDescription": {
+    "message": "鸿蒙 AppGallery Connect 发布与管理助手：本地 .app 预检防 996、一键发邀请测试、审核状态桌面通知、测试用户批量管理与 AGC 隐藏 ID 提取。"
+  },
+  "extActionTitle": {
+    "message": "AGC Pilot — 鸿蒙发版助手"
+  }
+}

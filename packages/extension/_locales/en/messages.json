@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AGC Pilot — HarmonyOS AppGallery Connect Publisher"
+  },
+  "extDescription": {
+    "message": "Preflight .app packages, publish HarmonyOS invitation tests, monitor AGC review status, manage test groups, and surface hidden AGC IDs."
+  },
+  "extActionTitle": {
+    "message": "AGC Pilot — HarmonyOS Publisher"
+  }
+}

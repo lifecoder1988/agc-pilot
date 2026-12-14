@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AGC Pilot — HarmonyOS AppGallery Connect Publisher</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="workbench-body">
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="assets/icon-48.png" alt="AGC Pilot" class="brand-logo" />
+          <div>
+            <h1 id="wb-title">AGC Pilot</h1>
+            <p id="wb-sub">HarmonyOS AppGallery Connect Publisher</p>
+          </div>
+        </div>
+        <div class="topbar-controls">
+          <select id="wb-app-select" class="select" aria-label="Active HarmonyOS App"></select>
+          <button id="wb-lang-btn" class="btn btn-sm" type="button">中文</button>
+          <button id="wb-open-agc" class="btn btn-sm" type="button">AGC Console</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="publish" type="button"></button>
+        <button class="tab-btn" data-tab="monitor" type="button"></button>
+        <button class="tab-btn" data-tab="testers" type="button"></button>
+        <button class="tab-btn" data-tab="apps" type="button"></button>
+        <button class="tab-btn" data-tab="settings" type="button"></button>
+      </nav>
+
+      <!-- TAB 1: PUBLISH -->
+      <section id="tab-publish" class="tab-panel">
+        <div class="grid-2">
+          <div>
+            <div class="card">
+              <h2 id="lbl-drop-title">1. .app Preflight</h2>
+              <div id="dropzone" class="dropzone">
+                <div id="dropzone-title" class="dropzone-title"></div>
+                <div id="dropzone-sub" class="dropzone-sub">.app (HarmonyOS Release App Pack)</div>
+                <input id="file-input" type="file" accept=".app" class="hidden" />
+              </div>
+              <div id="preflight-box" class="hidden" style="margin-top: 12px"></div>
+            </div>
+
+            <div class="card">
+              <h2 id="lbl-release-cfg">2. Release Configuration</h2>
+              <div class="field">
+                <label>
+                  <span id="lbl-test-desc"></span>
+                  <span id="desc-counter" class="counter">0 / 30</span>
+                </label>
+                <input id="inp-test-desc" class="input" maxlength="30" placeholder="AppName v1.1.0 (110000)" />
+              </div>
+
+              <div class="row-inline" style="margin-bottom: 11px">
+                <div class="field" style="flex: 1; margin-bottom: 0">
+                  <label><span id="lbl-test-days"></span></label>
+                  <input id="inp-test-days" class="input" type="number" min="1" max="90" value="89" />
+                </div>
+                <div class="field" style="flex: 1; margin-bottom: 0">
+                  <label><span id="lbl-device-types"></span></label>
+                  <div class="row-inline" style="padding-top: 6px">
+                    <label class="checkbox-row"><input id="chk-phone" type="checkbox" checked /><span id="lbl-phone"></span></label>
+                    <label class="checkbox-row"><input id="chk-tablet" type="checkbox" checked /><span id="lbl-tablet"></span></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label><span id="lbl-submit-mode"></span></label>
+                <select id="sel-submit-mode" class="select" style="width: 100%">
+                  <option value="submit" id="opt-auto-submit"></option>
+                  <option value="draft" id="opt-draft-only"></option>
+                </select>
+              </div>
+
+              <button id="btn-publish" class="btn btn-primary" style="width: 100%" type="button" disabled></button>
+              <div id="publish-alert" class="hidden"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 id="lbl-pipeline-title">Release Pipeline</h2>
+            <ul id="publish-stepper" class="stepper"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MONITOR -->
+      <section id="tab-monitor" class="tab-panel hidden">
+        <div class="card">
+          <div class="row-inline" style="justify-content: space-between; margin-bottom: 12px">
+            <h2 id="lbl-monitor-title" style="margin: 0">Tracked Invitation Test Versions</h2>
+            <div class="row-inline">
+              <input id="inp-manual-version" class="input" style="width: 210px" placeholder="versionId (e.g. 2105209632...)" />
+              <button id="btn-track-manual" class="btn btn-sm" type="button"></button>
+              <button id="btn-refresh-all" class="btn btn-primary btn-sm" type="button"></button>
+            </div>
+          </div>
+          <div id="monitor-alert" class="hidden"></div>
+          <div id="monitor-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TESTERS -->
+      <section id="tab-testers" class="tab-panel hidden">
+        <div class="card" style="max-width: 680px">
+          <h2 id="lbl-testers-title">Batch Add Invitation Testers</h2>
+          <div class="field">
+            <label><span id="lbl-testers-group"></span></label>
+            <input id="inp-tester-group" class="input" placeholder="e.g. demo-group-id-0001" />
+          </div>
+          <div class="field">
+            <label><span id="lbl-testers-accounts"></span></label>
+            <textarea id="inp-tester-accounts" class="textarea" placeholder="86-13800138000&#10;86-13800138001"></textarea>
+          </div>
+          <button id="btn-add-testers" class="btn btn-primary" type="button"></button>
+          <div id="testers-result" style="margin-top: 12px"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: APPS -->
+      <section id="tab-apps" class="tab-panel hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="row-inline" style="justify-content: space-between; margin-bottom: 10px">
+              <h2 id="lbl-apps-list" style="margin: 0"></h2>
+              <button id="btn-new-app" class="btn btn-sm" type="button"></button>
+            </div>
+            <div id="apps-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="row-inline" style="justify-content: space-between; margin-bottom: 10px">
+              <h2 id="lbl-app-editor" style="margin: 0">App Profile</h2>
+              <button id="btn-sync-tab" class="btn btn-sm" type="button"></button>
+            </div>
+            <input id="edit-id" type="hidden" />
+            <div class="field">
+              <label><span id="lbl-f-name"></span></label>
+              <input id="edit-name" class="input" placeholder="FamilyLab" />
+            </div>
+            <div class="field">
+              <label><span id="lbl-f-bundle"></span></label>
+              <input id="edit-bundle" class="input" placeholder="com.example.harmonyapp" />
+            </div>
+            <div class="field">
+              <label><span id="lbl-f-appid"></span></label>
+              <input id="edit-appid" class="input" placeholder="6910000000000000001" />
+            </div>
+            <div class="field">
+              <label><span id="lbl-f-cid"></span></label>
+              <input id="edit-cid" class="input" placeholder="Developer-level Client ID" />
+            </div>
+            <div class="field">
+              <label><span id="lbl-f-csec"></span></label>
+              <input id="edit-csec" class="input" type="password" placeholder="Developer-level Client Secret" />
+            </div>
+            <div class="field">
+              <label><span id="lbl-f-groups"></span></label>
+              <input id="edit-groups" class="input" placeholder="demo-group-id-0001" />
+            </div>
+            <div class="row-inline">
+              <button id="btn-save-app" class="btn btn-primary" type="button"></button>
+              <button id="btn-test-conn" class="btn" type="button"></button>
+              <button id="btn-delete-app" class="btn btn-danger hidden" type="button"></button>
+            </div>
+            <div id="app-form-alert" class="hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SETTINGS -->
+      <section id="tab-settings" class="tab-panel hidden">
+        <div class="card" style="max-width: 680px">
+          <h2 id="lbl-settings-title">Settings</h2>
+          <div class="field">
+            <label><span id="lbl-set-lang"></span></label>
+            <select id="set-lang" class="select">
+              <option value="auto">Auto</option>
+              <option value="en">English</option>
+              <option value="zh_CN">简体中文</option>
+            </select>
+          </div>
+          <div class="field">
+            <label><span id="lbl-set-poll"></span></label>
+            <input id="set-poll" class="input" type="number" min="1" max="60" style="max-width: 140px" />
+          </div>
+          <div class="field">
+            <label class="checkbox-row">
+              <input id="set-notify" type="checkbox" />
+              <span id="lbl-set-notify"></span>
+            </label>
+          </div>
+          <div class="field" style="padding-top: 8px; border-top: 1px solid var(--border)">
+            <label class="checkbox-row">
+              <input id="set-bridge" type="checkbox" />
+              <span id="lbl-set-bridge"></span>
+            </label>
+            <p id="lbl-set-bridge-desc" class="muted" style="margin: 4px 0 0 22px"></p>
+          </div>
+          <div class="banner banner-info" id="lbl-privacy-box"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- QR MODAL -->
+    <div id="qr-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h2 id="qr-title" style="margin: 0 0 4px"></h2>
+        <p id="qr-sub" class="muted" style="margin: 0"></p>
+        <div id="qr-svg" class="qr-box"></div>
+        <div id="qr-link" class="version-meta" style="word-break: break-all"></div>
+        <button id="qr-close" class="btn btn-sm" type="button">Close</button>
+      </div>
+    </div>
+
+    <script type="module" src="workbench.js"></script>
+  </body>
+</html>
